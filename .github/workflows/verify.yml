@@ -11,8 +11,18 @@ permissions:
 
 jobs:
   verify:
+    name: ${{ matrix.command }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: ${{ matrix.timeout }}
+    strategy:
+      # Separate jobs, so that one slow or failing check does not stop the other.
+      fail-fast: false
+      matrix:
+        include:
+          - command: lake comparator --paranoid
+            timeout: 180
+          - command: lake check
+            timeout: 350
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -29,9 +39,5 @@ jobs:
           # Ubuntu 24.04 blocks the unprivileged user namespaces that bwrap needs.
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
           bwrap --ro-bind / / --unshare-user true
-      - name: lake check
-        id: check
-        run: lake check
-      - name: lake comparator
-        if: ${{ !cancelled() && steps.check.outcome != 'skipped' }}
-        run: lake comparator --paranoid
+      - name: Run the check
+        run: ${{ matrix.command }}
