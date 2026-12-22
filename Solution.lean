@@ -2,7 +2,14 @@
 Copyright 2026 The Formal Conjectures Authors.
 Released under the Apache License, Version 2.0, as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Analysis.InnerProductSpace.Basic
+public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
+public import Mathlib.RingTheory.SimpleRing.Principal
 
 /-!
 # Erdős Problem 1045, even case
@@ -24,6 +31,8 @@ Let `n = 2m`. Start from the `n`-th roots of unity and move the opposite pair `1
   this reduces to a lower bound for `(1 + t) ^ n + (1 - t) ^ n` and an upper bound for
   `(1 - t ^ 2) ^ n`.
 -/
+
+@[expose] public section
 
 namespace Erdos1045
 

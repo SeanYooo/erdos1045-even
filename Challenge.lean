@@ -2,18 +2,22 @@
 Copyright 2026 The Formal Conjectures Authors.
 Released under the Apache License, Version 2.0, as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib.Analysis.Complex.Norm
 
 /-!
 # Erdős Problem 1045, even case: reference statement
 
 Do not edit. The definitions `Δ` and `M` and the theorem `erdos_1045.variants.even` are copied
 from `FormalConjectures/ErdosProblems/1045.lean` in `google-deepmind/formal-conjectures` at commit
-`d4399c9`. The only change is that the `@[category research solved, AMS 30 52]` attribute, which is
-defined in that repository, is left out.
+`d4399c9`. The `@[category research solved, AMS 30 52]` attribute, which is defined
+in that repository, is left out, and Mathlib is imported directly. Nothing else in them is changed.
 
 The `sorry` is intentional: `lake comparator` checks the theorem in `Solution.lean` against this one.
 -/
+
+@[expose] public section
 
 namespace Erdos1045
 
