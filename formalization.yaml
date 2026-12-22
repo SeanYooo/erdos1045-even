@@ -4,14 +4,65 @@ version: "v0.4"
 project:
   name: "Erdős problem 1045: the regular polygon is not optimal for even n"
   description: >-
-    For every even n >= 4, some n points in the plane with pairwise distances at most 2 have a
-    larger product of distances than the regular n-gon of diameter 2, whose product over ordered
-    pairs is n^n.
+    Let n points in the plane have pairwise distances at most 2, and let Delta be the product of
+    their distances over ordered pairs. Erdős, Herzog and Piranian asked whether the vertices of a
+    regular polygon maximise Delta. For even n the regular n-gon of diameter 2 gives n^n. This
+    project proves that for every even n >= 4 the supremum of Delta is strictly larger than n^n, so
+    the regular n-gon is not a maximiser. The construction, which shifts two opposite vertices by
+    the same small amount, is due to Stijn Cambie. The result was already known. The project does
+    not determine the maximum, bound the size of the improvement, or treat odd n.
   authors:
-    - "SeanYooo"
+    - "Sean Michael S. Caguiwa"
+  responsible_maintainers:
+    - "Sean Michael S. Caguiwa"
   license: "Apache-2.0"
 
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52A40", "52C35", "30C15"]
+
 sources:
+  - title: "Comment on Erdős Problem 1045 (3 October 2025, 09:42)"
+    authors:
+      - "Stijn Cambie"
+    id: "https://www.erdosproblems.com/forum/thread/1045"
+    type: "web discussion"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      States the result for every even n >= 4 and gives the construction used here. The comment
+      compares products of four distances at a time; this proof instead evaluates the whole change
+      in Delta with a polynomial identity.
+  - title: "Erdős Problem 1045"
+    authors:
+      - "Thomas F. Bloom"
+    id: "https://www.erdosproblems.com/1045"
+    type: "web discussion"
+    relationship: "background"
+    note: "Problem page. Credits Cambie with the result for all even n >= 4."
+  - title: "Metric properties of polynomials"
+    authors:
+      - "Paul Erdős"
+      - "Fritz Herzog"
+      - "George Piranian"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      J. Analyse Math. 6 (1958), 125-148. Origin of the problem, cited through the problem page
+      and formal-conjectures; the paper itself was not consulted.
+  - title: "Über die Diskriminante von Mengen gegebenen Durchmessers"
+    authors:
+      - "Ludwig Danzer"
+      - "Christian Pommerenke"
+    id: "https://doi.org/10.1007/BF01298463"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Monatshefte für Mathematik 71 (1967), 100-113. Early work on the same problem. The paper
+      itself was not consulted. According to the abstract of a later preprint
+      (https://doi.org/10.5281/zenodo.23290302), it studies the regular n-gon for odd n and, for
+      n = 2 mod 4, a configuration built from a Reuleaux polygon. Whether it already settles every
+      even n >= 4 was not checked, so no claim is made here about who first proved the result.
   - title: "On the maximum product of distances of diameter 2 point sets"
     authors:
       - "Stijn Cambie"
@@ -20,13 +71,36 @@ sources:
       - "Tao Hu"
       - "Quanyu Tang"
     id: "https://arxiv.org/abs/2603.07088"
-    type: "article"
-    relationship: "formalizes"
+    type: "paper"
+    relationship: "background"
+    note: "Stronger constructions and structural results. Not formalized here."
+  - title: "An improved lower bound to Erdős' problem concerning products of distances for fixed diameter"
+    authors:
+      - "Nat Sothanaphan"
+    id: "https://arxiv.org/abs/2512.14251"
+    type: "paper"
+    relationship: "background"
+    note: "Improves the lower bound by a constant factor for large even n. Not formalized here."
 
 related_formalizations:
   - id: "https://github.com/google-deepmind/formal-conjectures"
     relationship: "builds-on"
-    note: "Definitions and statement copied from FormalConjectures/ErdosProblems/1045.lean at d4399c9."
+    note: >-
+      Source of the statement in Challenge.lean: its definitions and theorem are copied from
+      FormalConjectures/ErdosProblems/1045.lean at commit d4399c9, where the proof is `sorry`.
+  - id: "https://github.com/google-deepmind/formal-papers-2026"
+    relationship: "independent"
+    note: >-
+      Formalizes arXiv:2603.07088, including n = 4, a lower bound for n = 6 and asymptotic lower
+      bounds. No theorem covering every even n >= 4 was found in it. No code was reused.
+  - id: "https://github.com/Rogerhu12/Erdos1045"
+    relationship: "independent"
+    note: >-
+      Claims a description of the maximisers for even n >= 2^(10^120) and odd n >= 2^100000000.
+      No code was reused.
+  - id: "https://github.com/coleski/erdos1045-n6"
+    relationship: "independent"
+    note: "Claims the exact maximum for n = 6. No code was reused."
 
 automation:
   methods:
@@ -34,8 +108,13 @@ automation:
       models:
         - "Claude Opus 5.6"
       framework: "Claude Code"
+      tool_setup: "Claude Opus 5.6 in Claude Code, running Lean 4.35.0 with Mathlib from the command line."
+  notes: >-
+    The model wrote the Lean proof, the lemma plan and the documentation. The maintainer chose the
+    problem, approved the statement and the lemma plan, and asked for changes to two lemmas.
 
 status:
+  scope: "Complete proof of the compared theorem."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -43,5 +122,11 @@ status:
     - "Classical.choice"
     - "Quot.sound"
 
+fidelity:
+  divergences: >-
+    None known. The `sorry` in Challenge.lean is the intended placeholder for the compared theorem.
+
 review:
   status: "unchecked"
+  notes: >-
+    No independent human review. The model that wrote the proof also reviewed it.
