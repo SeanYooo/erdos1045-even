@@ -1,0 +1,47 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős problem 1045: the regular polygon is not optimal for even n"
+  description: >-
+    For every even n >= 4, some n points in the plane with pairwise distances at most 2 have a
+    larger product of distances than the regular n-gon of diameter 2, whose product over ordered
+    pairs is n^n.
+  authors:
+    - "SeanYooo"
+  license: "Apache-2.0"
+
+sources:
+  - title: "On the maximum product of distances of diameter 2 point sets"
+    authors:
+      - "Stijn Cambie"
+      - "Arne Decadt"
+      - "Yanni Dong"
+      - "Tao Hu"
+      - "Quanyu Tang"
+    id: "https://arxiv.org/abs/2603.07088"
+    type: "article"
+    relationship: "formalizes"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures"
+    relationship: "builds-on"
+    note: "Definitions and statement copied from FormalConjectures/ErdosProblems/1045.lean at d4399c9."
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.6"
+      framework: "Claude Code"
+
+status:
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+review:
+  status: "unchecked"
