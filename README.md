@@ -1,5 +1,7 @@
 # Erdős problem 1045: even case
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-23-000060.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-23-000060)
+
 Take `n` points in the plane with pairwise distances at most 2, and let `Δ` be the product of
 their distances over ordered pairs. Erdős, Herzog and Piranian asked whether the vertices of a
 regular polygon maximise `Δ`. For even `n` the regular `n`-gon of diameter 2 gives `Δ = n ^ n`.
